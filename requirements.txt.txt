@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+networkx
+scikit-learn
+scipy
+numpy
+soundfile
+python-multipart
+requests
