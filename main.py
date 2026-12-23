@@ -4,6 +4,7 @@ KAVACH-ZERO V10.0 — Global Collective AI Super-Intelligence, Coercion, Deepfak
 """
 
 from datetime import datetime, timezone
+
 import hashlib
 import hmac
 import io
@@ -480,8 +481,12 @@ class LearnPatternRequest(BaseModel):
 
 # ---------------------------------------------------------------------------
 # 6. Core Endpoints + V5.1 Global & Citizen Endpoints
-# ---------------------------------------------------------------------------
+from fastapi.responses import FileResponse
+
 @app.get("/")
+def serve_dashboard():
+    return FileResponse(os.path.join(os.path.dirname(__file__), "index.html"))# ---------------------------------------------------------------------------
+@app.get("/api/status")
 def health():
     return {
         "status": "KAVACH-ZERO V10.0 ONLINE",
